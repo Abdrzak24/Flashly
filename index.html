@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-6+RKBxXhrxPpHkNuNgZIR3bVjIvNwkqinIBD1oC+Qrw=' https://cdn.jsdelivr.net/npm/fzstd@0.1.1/umd/index.js; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src blob:; font-src 'none'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#f4f5f7" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#15181c" media="(prefers-color-scheme: dark)"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="referrer" content="no-referrer"><meta name="apple-mobile-web-app-title" content="Flashly"><meta name="apple-mobile-web-app-status-bar-style" content="black"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Flashly – Flashcards</title>
+<script src="https://cdn.jsdelivr.net/npm/fzstd@0.1.1/umd/index.js"></script>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--bg:#f4f5f7;--sf:#fff;--sf2:#eceef2;--tx:#1c2026;--mu:#69707a;--bd:#e2e5ea;--ac:#2f6fdb;--on:#fff;--n:#2f6fdb;--l:#d6452f;--d:#1f9d55;--r1:8px;--r2:12px;--r3:18px;--s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--sh:0 1px 3px rgba(0,0,0,.12);padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15181c;--sf:#1f2329;--sf2:#282d35;--tx:#e8eaed;--mu:#9aa1ab;--bd:#2d333b;--ac:#6b9cf0;--on:#0d1117;--n:#6b9cf0;--l:#f0745f;--d:#4cc27f;--sh:0 1px 3px rgba(0,0,0,.5)}}
+:root[data-theme="dark"]{--bg:#15181c;--sf:#1f2329;--sf2:#282d35;--tx:#e8eaed;--mu:#9aa1ab;--bd:#2d333b;--ac:#6b9cf0;--on:#0d1117;--n:#6b9cf0;--l:#f0745f;--d:#4cc27f;--sh:0 1px 3px rgba(0,0,0,.5)}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-x:hidden}html.lock body{touch-action:manipulation}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,"Segoe UI",Roboto,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+main{max-width:640px;margin:0 auto;padding:0 var(--s4) calc(var(--s5) + env(safe-area-inset-bottom,0px))}
+body[data-view=study] header{display:none}body[data-view=study] main{padding-bottom:0}
+h1,h2,h3{margin:0}:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.vh{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}.i{flex:none;pointer-events:none}.mu{color:var(--mu);font-size:14px;margin:0 0 var(--s2)}
+header{display:flex;align-items:center;justify-content:space-between;gap:var(--s2);min-height:60px;padding:var(--s2) 0}.brand{display:flex;align-items:center;gap:10px}.brand h1{font-size:20px;font-weight:700;letter-spacing:-.3px}.logo{display:flex;border-radius:9px;overflow:hidden}.hb{display:flex;gap:var(--s2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);min-height:44px;padding:0 var(--s4);border-radius:var(--r2);border:1px solid var(--bd);background:var(--sf);color:var(--tx);font:inherit;font-weight:600;font-size:15px;cursor:pointer;text-align:center;transition:background .12s,transform .08s}
+.btn:active{background:var(--sf2);transform:scale(.98)}.btn.pri{background:var(--ac);border-color:var(--ac);color:var(--on)}.btn.pri:active{filter:brightness(.9)}.btn.wide{width:100%}.btn.big{min-height:54px;font-size:17px}
+.btn.dng{color:var(--l)}.btn.dng.f{background:var(--l);border-color:var(--l);color:var(--on)}.btn[disabled]{opacity:.4;pointer-events:none}.btn.ib{width:44px;padding:0}
+.chip{min-height:40px;padding:0 var(--s3);font-size:13px;border-radius:20px}.chip[data-on="1"]{background:var(--ac);border-color:var(--ac);color:var(--on)}
+.pt{font-size:28px;font-weight:700;letter-spacing:-.4px;margin:var(--s2) 0 2px}.psub{color:var(--mu);font-size:14px;margin:0 0 var(--s4)}
+.acts4{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s2);margin-bottom:var(--s5)}.tile{flex-direction:column;gap:6px;min-height:68px;padding:0 2px;font-size:12px}
+.list{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r3);overflow:hidden}
+.hd,.row{display:flex;align-items:center;padding:0 var(--s1) 0 6px}.hd{color:var(--mu);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;padding-bottom:6px;margin:0 1px}
+.row{min-height:56px;border-bottom:1px solid var(--bd);cursor:pointer;transition:background .12s}.row:last-child{border-bottom:0}.row:active{background:var(--sf2)}.row.sub{background:rgba(127,127,127,.06)}
+.tg,.mo{display:flex;align-items:center;justify-content:center;height:44px;border:0;background:none;color:var(--mu);padding:0;flex:none}.tg{width:32px}.mo{width:40px}
+.nm{flex:1;min-width:0;padding:var(--s2) var(--s1)}.nm .t,.nm .s{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nm .t{font-weight:500;font-size:16px}.row.par .t{font-weight:700}.nm .s{color:var(--mu);font-size:12px}
+.c{width:42px;text-align:center;font-weight:600;font-size:15px;font-variant-numeric:tabular-nums;flex:none}.hd .c{font-weight:600;font-size:11px;text-transform:none;letter-spacing:0}.c.z{opacity:.3}.n{color:var(--n)}.l{color:var(--l)}.d{color:var(--d)}
+.top{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;gap:var(--s2);padding:var(--s2) 0 var(--s3)}.ttl{text-align:center;font-weight:600;font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sv{display:flex;flex-direction:column;gap:var(--s3);min-height:calc(100vh - env(safe-area-inset-top,0px));min-height:calc(100dvh - env(safe-area-inset-top,0px))}
+.sbar{display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:var(--s2);padding-top:var(--s2)}.st{min-width:0;text-align:center}.st b{display:block;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cnts{display:flex;justify-content:center;gap:var(--s3);font-size:13px;font-weight:700}.cnts i{font-style:normal;font-weight:500;color:var(--mu)}
+#cardbox{contain:layout paint;flex:1;display:flex;align-items:center;justify-content:center;min-height:260px;padding:var(--s5) var(--s4);background:#fff;color:#1c2026;border-radius:var(--r3);box-shadow:var(--sh);font-size:var(--cf,20px);line-height:1.5;text-align:center;overflow-wrap:anywhere}
+#cardbox .cin{width:100%;max-width:100%;overflow-x:auto}#cardbox img{max-width:100%;height:auto}#cardbox audio,#cardbox video{max-width:100%}#cardbox hr{border:0;border-top:1px solid #d9dde3;margin:20px 0}#cardbox .cloze{font-weight:700;color:#2f6fdb}
+html.lock #cardbox,html.lock #cardbox *{font-size:var(--cf,20px)!important}
+.dock{position:sticky;bottom:0;padding:var(--s3) 0 calc(var(--s3) + env(safe-area-inset-bottom,0px));background:linear-gradient(to top,var(--bg) 75%,transparent)}
+.rates{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s2)}.rate{flex-direction:column;gap:3px;min-height:60px;padding:0 2px}.rate small{font-size:11px;font-weight:500;color:var(--mu)}.rate.r1 span{color:var(--l)}.rate.r3 span{color:var(--d)}.rate.r4 span{color:var(--ac)}
+.empty,.done{text-align:center;padding:48px 16px;color:var(--mu)}.empty h2,.done h2{color:var(--tx);margin:var(--s3) 0 var(--s2)}.done .btn{margin-top:var(--s4)}.warn{border:1px solid var(--l);color:var(--l);border-radius:var(--r2);padding:var(--s3);font-size:14px;margin-bottom:var(--s3)}
+h2{font-size:12px;text-transform:uppercase;letter-spacing:.6px;color:var(--mu);font-weight:600;margin:var(--s5) 0 var(--s2) var(--s2)}
+.set{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);width:100%;min-height:56px;padding:var(--s2) var(--s4);background:none;border:0;border-bottom:1px solid var(--bd);color:var(--tx);font:inherit;text-align:left;cursor:pointer}.list>.set:last-child{border-bottom:0}.set small{display:block;color:var(--mu);font-size:12px;font-weight:400}
+.sw{width:51px;height:31px;border-radius:16px;background:var(--bd);position:relative;flex:none;transition:background .15s}.sw::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:var(--sh);transition:transform .15s}[aria-checked=true]>.sw{background:var(--ac)}[aria-checked=true]>.sw::after{transform:translateX(20px)}
+.step{display:flex;align-items:center;gap:var(--s3)}.seg{display:flex;gap:2px;padding:3px;background:var(--bg);border-radius:var(--r2);width:100%}.seg .btn{flex:1;min-height:38px;border:0;background:none;color:var(--mu);text-transform:capitalize;border-radius:10px}.seg .btn.pri{color:var(--on);background:var(--ac)}
+.note{color:var(--mu);font-size:13px;margin:var(--s2) var(--s2) 0}ol{padding-left:20px;margin:0}
+input:not([type=checkbox]):not([type=file]),textarea,select{width:100%;min-height:48px;font:16px -apple-system,system-ui,sans-serif;padding:0 14px;border-radius:var(--r2);border:1px solid var(--bd);background:var(--sf);color:var(--tx)}textarea{padding:12px 14px}.set input.num{width:84px;text-align:right}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--ac);margin:0 var(--s3) 0 var(--s2);flex:none}.search{position:relative}.search .i{position:absolute;left:14px;top:14px;color:var(--mu)}.search input{padding-left:42px}
+.bar{display:flex;gap:var(--s2);margin:var(--s3) 0}.bar .btn{flex:1}.form{display:grid;gap:var(--s3)}.form label{display:grid;gap:6px;font-size:13px;font-weight:600;color:var(--mu)}.panel{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r3);padding:var(--s4)}
+#ov{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;justify-content:center;z-index:10}#ov[hidden]{display:none}
+.dlg{width:100%;max-width:520px;max-height:88vh;overflow:auto;background:var(--sf);border:1px solid var(--bd);border-bottom:0;border-radius:var(--r3) var(--r3) 0 0;padding:var(--s5) var(--s4) calc(var(--s4) + env(safe-area-inset-bottom,0px));animation:up .18s ease-out}.dlg h3{font-size:18px}.dlg p{margin:0 0 var(--s3)}.dlg .dm{font-weight:600;font-size:17px}.dlg input,.dlg select{margin-bottom:var(--s3)}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:var(--s2);margin-top:var(--s2)}.menu{display:flex;flex-direction:column;margin:var(--s2) calc(var(--s2)*-1) 0}
+.item{display:flex;align-items:center;gap:14px;width:100%;min-height:50px;padding:0 var(--s3);border:0;background:none;color:var(--tx);font:inherit;border-radius:var(--r2);text-align:left;cursor:pointer}.item:active{background:var(--sf2)}.item .i{color:var(--mu)}.item.dng,.item.dng .i{color:var(--l)}
+@keyframes up{from{transform:translateY(14px);opacity:0}}
+@media(min-width:600px){#ov{align-items:center;padding:20px}.dlg{border-radius:var(--r3);border-bottom:1px solid var(--bd)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.cw{position:relative;flex:1;display:flex}.fb{position:absolute;top:8px;right:8px;z-index:2;width:40px;min-height:40px;background:rgba(255,255,255,.92);border-color:transparent}.fb.on .i,.fi .i{fill:currentColor}.fi{display:flex;flex:none;margin-right:4px}
+.fd{display:inline-block;width:12px;height:12px;border-radius:50%;flex:none}.chips{display:flex;flex-wrap:wrap;gap:6px;margin:var(--s3) 0}.fc{min-height:36px;padding:0 10px;font-size:13px;border-radius:18px}.fc[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:var(--on)}
+.item span small{display:block;color:var(--mu);font-size:12px;font-weight:400}.item{height:auto;min-height:50px;padding:8px var(--s3)}.set .fn{flex:1;min-width:0;width:auto}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) #cardbox{background:var(--sf)!important;color:var(--tx)!important;border:1px solid var(--bd)}:root:not([data-theme="light"]) #cardbox hr{border-top-color:var(--bd)}:root:not([data-theme="light"]) #cardbox .cloze{color:var(--ac)}:root:not([data-theme="light"]) .fb{background:transparent}}:root[data-theme="dark"] #cardbox{background:var(--sf)!important;color:var(--tx)!important;border:1px solid var(--bd)}:root[data-theme="dark"] #cardbox hr{border-top-color:var(--bd)}:root[data-theme="dark"] #cardbox .cloze{color:var(--ac)}:root[data-theme="dark"] .fb{background:transparent}
+</style></head><body><main>
+<header><div class="brand"><span class="logo"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" style="fill:var(--ac)"/><rect x="10" y="8" width="15" height="11" rx="2.5" fill="#fff" opacity=".55"/><rect x="7" y="12" width="15" height="11" rx="2.5" fill="#fff"/></svg></span><h1>Flashly</h1></div><div class="hb"><button class="btn chip" id="lk" data-act="lock" aria-pressed="false"></button><button class="btn ib" id="hset" data-act="set" aria-label="Settings"></button></div></header><input id="f" type="file" class="vh" tabindex="-1">
+<div id="app"></div></main><div id="ov" hidden></div>
+<script>
+//#core
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dec=b=>new TextDecoder().decode(b);
+const dayOf=t=>Math.floor((t-new Date(t).getTimezoneOffset()*60000-144e5)/864e5),today=()=>dayOf(Date.now());
+const zst=b=>b.length>3&&b[0]===0x28&&b[1]===0xB5&&b[2]===0x2F&&b[3]===0xFD;
+const zs=b=>{if(typeof fzstd==='undefined')throw new Error('The decompression library could not load (internet needed). Re-export from Anki with “Support older Anki versions” checked, then import again.');const o=fzstd.decompress(b);if(o.length>CAP)throw new Error('A file inside the package is too large when unpacked.');return o};
+function SQL(buf){
+ const dv=new DataView(buf.buffer,buf.byteOffset,buf.byteLength);
+ if(buf.length<100||dec(buf.subarray(0,15))!=='SQLite format 3')throw new Error('The collection inside this file is not a valid database.');
+ let ps=dv.getUint16(16);if(ps===1)ps=65536;const U=ps-buf[20];
+ const vi=(b,o)=>{let v=0;for(let i=0;i<8;i++){const c=b[o+i];v=v*128+(c&127);if(c<128)return[v,i+1]}return[v*256+b[o+8],9]};
+ const pay=(o,P,ix)=>{if(!(P>=0&&P<=buf.length))throw new Error('Corrupt cell size.');const X=ix?Math.floor((U-12)*64/255)-23:U-35;if(P<=X)return buf.subarray(o,o+P);const M=Math.floor((U-12)*32/255)-23,K=M+(P-M)%(U-4),L=K<=X?K:M,out=new Uint8Array(P);out.set(buf.subarray(o,o+L));let got=L,nx=dv.getUint32(o+L);while(nx&&got<P){const b=(nx-1)*ps,n=Math.min(U-4,P-got);out.set(buf.subarray(b+4,b+4+n),got);got+=n;nx=dv.getUint32(b)}return out};
+ const rec=p=>{const d=new DataView(p.buffer,p.byteOffset,p.byteLength);let[hs,n]=vi(p,0),i=n;if(!(hs>=n&&hs<=p.length))throw new Error('Corrupt record.');const ts=[];while(i<hs){const[t,l]=vi(p,i);ts.push(t);i+=l}let o=hs;
+  return ts.map(t=>{let v;if(t===0)v=null;else if(t<=6){const sz=[0,1,2,3,4,6,8][t];if(t===6)v=Number(d.getBigInt64(o));else{v=0;for(let k=0;k<sz;k++)v=v*256+p[o+k];if(p[o]&128)v-=Math.pow(2,8*sz)}o+=sz}
+   else if(t===7){v=d.getFloat64(o);o+=8}else if(t===8)v=0;else if(t===9)v=1;
+   else if(t>=12){const l=t%2?(t-13)/2:(t-12)/2,s=p.subarray(o,o+l);v=t%2?dec(s):s.slice();o+=l}return v})};
+ function*walk(r,dp=0){if(dp>60||!(r>=1)||r*ps>buf.length)throw new Error('Corrupt database structure.');const pg=(r-1)*ps,h=r===1?100:0,t=buf[pg+h],nc=dv.getUint16(pg+h+3),lf=t===13||t===10,hs=lf?8:12;
+  if(![2,5,10,13].includes(t))throw new Error('Database page is corrupt.');
+  for(let i=0;i<nc;i++){let o=pg+dv.getUint16(pg+h+hs+2*i);
+   if(lf){const[P,l]=vi(buf,o);o+=l;let id=0;if(t===13){const[x,l2]=vi(buf,o);id=x;o+=l2}yield[id,rec(pay(o,P,t===10))]}
+   else{const ch=dv.getUint32(o);o+=4;yield*walk(ch,dp+1);if(t===2){const[P,l]=vi(buf,o);o+=l;yield[0,rec(pay(o,P,true))]}}}
+  if(!lf)yield*walk(dv.getUint32(pg+h+8),dp+1)}
+ const sch={};for(const[,r]of walk(1))if(r[0]==='table')sch[r[1]]={root:r[3],sql:r[4]||''};
+ return{has:n=>!!sch[n],rows(n){const s=sch[n];if(!s)throw new Error('Database table missing: '+n);const ix=/without\s+rowid/i.test(s.sql),out=[];for(const[id,r]of walk(s.root)){if(!ix&&r[0]===null)r[0]=id;out.push(r)}return out}}}
+const CAP=4e8;
+async function inflate(u8,cap=CAP){if(typeof DecompressionStream==='undefined')throw new Error('This browser is too old to open zip files. Please update it.');
+ const rd=new Blob([u8]).stream().pipeThrough(new DecompressionStream('deflate-raw')).getReader(),ch=[];let n=0;
+ for(;;){const{done,value}=await rd.read();if(done)break;n+=value.length;if(n>cap){await rd.cancel();throw new Error('A file inside the package is too large when unpacked.')}ch.push(value)}
+ const out=new Uint8Array(n);let o=0;for(const c of ch){out.set(c,o);o+=c.length}return out}
+async function zip(b){const dv=new DataView(b.buffer,b.byteOffset,b.byteLength);
+ if(b.length<22||(dv.getUint32(0,true)!==0x04034b50&&dv.getUint32(0,true)!==0x06054b50))throw new Error('This is not a valid .apkg file (it is not a zip archive).');
+ let e=b.length-22;while(e>=0&&dv.getUint32(e,true)!==0x06054b50)e--;if(e<0)throw new Error('Zip directory not found. The file may be incomplete.');
+ const n=dv.getUint16(e+10,true);let p=dv.getUint32(e+16,true);const out={};
+ for(let i=0;i<n;i++){if(dv.getUint32(p,true)!==0x02014b50)break;const m=dv.getUint16(p+10,true),cs=dv.getUint32(p+20,true),nl=dv.getUint16(p+28,true),xl=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true),lo=dv.getUint32(p+42,true),us=dv.getUint32(p+24,true),nm=dec(b.subarray(p+46,p+46+nl));p+=46+nl+xl+cl;
+  out[nm]=async()=>{const s=lo+30+dv.getUint16(lo+26,true)+dv.getUint16(lo+28,true),d=b.subarray(s,s+cs);if(m===0)return d;if(m!==8)throw new Error('Unsupported zip compression.');if(us>CAP)throw new Error('A file inside the package is too large.');return inflate(d)}}
+ return out}
+function pb(b){const r={};let i=0;const v=()=>{let x=0,s=1,c;do{c=b[i++];x+=(c&127)*s;s*=128}while(c&128&&i<=b.length);return x};
+ while(i<b.length){const k=v(),f=Math.floor(k/8),w=k&7;let val;if(w===0)val=v();else if(w===2){const n=v();val=b.subarray(i,i+n);i+=n}else if(w===1)i+=8;else if(w===5)i+=4;else break;if(val!==undefined)(r[f]=r[f]||[]).push(val)}return r}
+const plain=h=>h.replace(/<[^>]*>/g,'').replace(/&nbsp;/g,' ');
+function cloze(v,cn,q){return v.replace(/\{\{c(\d+)::([\s\S]*?)(?:::([\s\S]*?))?\}\}/g,(m,n,t,hn)=>+n===cn?(q?'<span class="cloze">['+(hn||'…')+']</span>':'<span class="cloze">'+t+'</span>'):t)}
+function tpl(t,x,q,front){let s=t||'';const get=n=>{const i=x.names.indexOf(n);return i<0?null:(x.f[i]||'')};
+ for(let k=0;k<20;k++){const r=s.replace(/\{\{([#^])\s*([^}]+?)\s*\}\}([\s\S]*?)\{\{\/\s*\2\s*\}\}/g,(m,c,n,b)=>{const v=get(n),has=v!=null&&plain(v).trim()!=='';return(c==='#')===has?b:''});if(r===s)break;s=r}
+ s=s.replace(/\{\{[#^\/][^}]*\}\}/g,'');
+ return s.replace(/\{\{([^}]+)\}\}/g,(m,e)=>{const p=e.split(':').map(a=>a.trim()),n=p.pop();
+  if(n==='FrontSide')return front;if(n==='Tags')return esc(x.tags);if(n==='Deck')return esc(x.deck);if(n==='Subdeck')return esc(x.deck.split('::').pop());if(n==='Card')return'Card '+x.cn;
+  let v=get(n);if(v==null)return'';
+  for(let i=p.length-1;i>=0;i--){const f=p[i];if(f==='cloze')v=cloze(v,x.cn,q);else if(f==='text')v=esc(plain(v));else if(f==='hint')v=v?'<details><summary>Hint</summary>'+v+'</details>':'';else if(f==='type')v=''}
+  return v})}
+function nxt(c,r){const n={...c},now=Date.now();n.reps=(c.reps||0)+1;
+ if(c.st==='rev'){
+  if(r===1){n.lapses=(c.lapses||0)+1;n.ease=Math.max(1.3,(c.ease||2.5)-.2);n.st='learn';n.rl=1;n.step=0;n.ivl=1;n.due=now+6e5}
+  else{const e=c.ease||2.5,v=r===2?c.ivl*1.2:r===3?c.ivl*e:c.ivl*e*1.3;if(r===2)n.ease=Math.max(1.3,e-.15);if(r===4)n.ease=e+.15;n.ivl=Math.max(Math.round(v),c.ivl+1);n.dueDay=today()+n.ivl}
+ }else{const st=c.rl?[10]:[1,10];let i=c.st==='new'?0:c.step||0;if(r===1)i=0;else if(r===3)i++;else if(r===4)i=st.length;
+  if(i>=st.length){n.st='rev';n.step=0;n.ivl=c.rl?(c.ivl||1):(r===4?4:1);n.dueDay=today()+n.ivl;n.ease=c.ease||2.5;delete n.rl}else{n.st='learn';n.step=i;n.due=now+st[i]*6e4}}
+ return n}
+const fmt=ms=>{const m=ms/6e4;if(m<60)return Math.max(1,Math.round(m))+'m';const d=ms/864e5;if(m<1440)return Math.round(m/60)+'h';if(d<30)return Math.round(d)+'d';if(d<365)return(d/30).toFixed(1).replace('.0','')+'mo';return(d/365).toFixed(1).replace('.0','')+'y'};
+//#endcore
+
+const $=s=>document.querySelector(s);
+const IC={back:'<path d="m15 18-6-6 6-6"/>',right:'<path d="m9 18 6-6-6-6"/>',down:'<path d="m6 9 6 6 6-6"/>',plus:'<path d="M12 5v14M5 12h14"/>',folder:'<path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.7-.9L9.6 3.9A2 2 0 0 0 7.9 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/><path d="M12 10v6M9 13h6"/>',search:'<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',import:'<path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/>',sliders:'<path d="M4 6h8M20 6h0M4 12h2M12 12h8M4 18h10"/><circle cx="15" cy="6" r="2.5"/><circle cx="9" cy="12" r="2.5"/><circle cx="17" cy="18" r="2.5"/>',more:'<circle cx="5" cy="12" r="1.7" fill="currentColor"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/><circle cx="19" cy="12" r="1.7" fill="currentColor"/>',lock:'<rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/>',unlock:'<rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 7.6-1.7"/>',check:'<path d="m5 12.5 4.5 4.5L19 7.5"/>',flag:'<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',play:'<path d="M8 5.5v13l11-6.5Z"/>',pen:'<path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>',move:'<path d="M5 12h14m-6-6 6 6-6 6"/>',trash:'<path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/>'};
+const ic=(n,z=20)=>`<svg class="i" width="${z}" height="${z}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]}</svg>`;
+const S={cards:new Map(),models:new Map(),meta:{newPerDay:20,day:-1,newDone:0,seq:0,reviewed:0,decks:[],col:[],lock:false,fs:20,theme:'auto',log:{},flags:[{id:1,n:'Difficult',c:'#e5534b'},{id:2,n:'Important',c:'#e8923a'},{id:3,n:'Mastered',c:'#4cc27f'},{id:4,n:'Review later',c:'#6b9cf0'},{id:5,n:'Needs clarification',c:'#a78bfa'}]},st:null,view:'home',mem:new Map()};
+S.models.set('basic',{name:'Basic',flds:['Front','Back'],t:[{q:'{{Front}}',a:'{{FrontSide}}<hr id="answer">{{Back}}'}],css:'',cloze:false});
+const P={db:null,
+ async init(){try{this.db=await new Promise((ok,no)=>{const r=indexedDB.open('flashly',1);r.onupgradeneeded=()=>{for(const s of['cards','models','media','meta'])r.result.createObjectStore(s)};r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error);r.onblocked=()=>no(new Error('blocked'))})}catch(e){this.db=null}},
+ run(store,mode,fn){return new Promise((ok,no)=>{if(!this.db)return ok(undefined);try{const t=this.db.transaction(store,mode);let out;t.oncomplete=()=>ok(out&&out.result);t.onerror=t.onabort=()=>no(t.error);out=fn(t.objectStore(store))}catch(e){no(e)}})},
+ put(s,k,v){return this.run(s,'readwrite',o=>o.put(v,k))},get(s,k){return this.run(s,'readonly',o=>o.get(k))},
+ bulk(s,a){return this.run(s,'readwrite',o=>{for(const[k,v]of a)o.put(v,k)})},del(s,ks){return this.run(s,'readwrite',o=>{for(const k of ks)o.delete(k)})},
+ getAll(s){return new Promise(ok=>{if(!this.db)return ok([]);const out=[];try{const t=this.db.transaction(s,'readonly'),r=t.objectStore(s).openCursor();r.onsuccess=()=>{const c=r.result;if(c){out.push([c.key,c.value]);c.continue()}};t.oncomplete=()=>ok(out);t.onerror=()=>ok(out)}catch(e){ok(out)}})}};
+const sv=p=>Promise.resolve(p).catch(e=>{console.error(e)});
+const chk=()=>{const t=today();if(S.meta.day!==t){S.meta.day=t;S.meta.newDone=0;S.meta.reviewed=0}};
+const inDeck=(c,d)=>!d||c.deck===d||c.deck.startsWith(d+'::');
+function counts(){chk();const m=new Map(),la=Date.now()+12e5,td=today(),lim=Math.max(0,S.meta.newPerDay-S.meta.newDone);
+ const touch=d=>{let p='';for(const x of d.split('::')){p=p?p+'::'+x:x;if(!m.has(p))m.set(p,{n:0,l:0,d:0,t:0})}};(S.meta.decks||[]).forEach(touch);
+ for(const c of S.cards.values()){touch(c.deck);const k=c.st==='new'?'n':c.st==='learn'?(c.due<=la?'l':'x'):(c.dueDay<=td?'d':'x');let p='';for(const x of c.deck.split('::')){p=p?p+'::'+x:x;const o=m.get(p);o.t++;if(!c.susp&&k in o)o[k]++}}
+ for(const o of m.values())o.n=Math.min(o.n,lim);return m}
+function pick(d){chk();const now=Date.now(),td=today(),lim=S.meta.newPerDay-S.meta.newDone;let L=null,A=null,R=null,N=null;
+ for(const c of S.cards.values()){if(c.susp||!(S.st.only?c.deck===d:inDeck(c,d))||(S.st.set&&!S.st.set.has(c.id)))continue;
+  if(c.st==='learn'){if(c.due<=now){if(!L||c.due<L.due)L=c}else if(c.due<=now+12e5){if(!A||c.due<A.due)A=c}}
+  else if(c.st==='rev'){if(c.dueDay<=td&&(!R||c.dueDay<R.dueDay))R=c}
+  else if(lim>0&&(!N||c.seq<N.seq))N=c}
+ return L||R||N||A}
+const safeDec=x=>{try{return decodeURIComponent(x)}catch(e){return x}};
+function tidy(root,map){root.querySelectorAll('script,iframe,frame,object,embed,link,meta,base,form,style,template,noscript,applet,portal,animate,set,animatemotion,animatetransform,discard').forEach(e=>e.remove());
+ root.querySelectorAll('*').forEach(e=>{for(const a of[...e.attributes]){const n=a.name.toLowerCase(),raw=a.value.trim(),v=a.value.replace(/[\u0000-\u0020\u00a0\u1680\u180e\u2000-\u200f\u2028\u2029\u202f\u205f\u3000\ufeff]/g,'').toLowerCase();
+  if(/^(javascript|vbscript):|^data:text\/html/.test(v)){e.removeAttribute(a.name);continue}
+  if(n.startsWith('on')||n==='srcdoc'||n==='formaction'||n==='ping'||n==='target')e.removeAttribute(a.name);
+  else if(/^(src|poster|background|srcset|data)$/.test(n)){const u=map&&(map.get(raw)||map.get(safeDec(raw)));if(u)e.setAttribute(a.name,u);else if(!/^data:image\/(png|jpeg|gif|webp|avif);/.test(v))e.removeAttribute(a.name)}
+  else if(/^(href|xlink:href|action)$/.test(n)){const ok=e.localName==='a'?/^(#|https?:|mailto:|tel:|[^:\/?#]*([\/?#]|$))/:/^#/;if(!ok.test(v))e.removeAttribute(a.name)}
+  else if(n==='style'&&/url\(|expression|@import|behavior|-moz-binding/.test(v))e.removeAttribute(a.name)}
+  if(e.localName==='a')e.setAttribute('rel','noopener noreferrer')})}
+function scope(css){return(css||'').replace(/</g,'').replace(/@import[^;]*;/g,'').replace(/\/\*[\s\S]*?\*\//g,'').replace(/([^{}]+)\{/g,(m,s)=>{if(s.trim()[0]==='@')return m;return s.split(',').map(a=>{a=a.trim();return/^(\.card|body|html)\b/.test(a)?a.replace(/^(\.card|body|html)/,'#cardbox'):'#cardbox '+a}).join(',')+'{'})}
+const urls=new Map();
+async function murl(n){if(urls.has(n))return urls.get(n);let b=S.mem.get(n);if(!b&&P.db)b=await P.get('media',n);const u=b?URL.createObjectURL(b):null;urls.set(n,u);return u}
+const snd=h=>h.replace(/\[sound:([^\]]+)\]/g,(m,n)=>'<audio controls preload="none" src="'+esc(n)+'"></audio>');
+async function srcMap(html){const m=new Map(),t=document.createElement('template');t.innerHTML=html;for(const e of t.content.querySelectorAll('[src],[poster]'))for(const a of['src','poster']){const v=(e.getAttribute(a)||'').trim();if(!v||m.has(v)||/^(data|blob|https?|javascript):/i.test(v))continue;const u=(await murl(safeDec(v)))||(await murl(v));if(u)m.set(v,u)}return m}
+function greens(box){const m=/(\d+)\D+(\d+)\D+(\d+)/.exec(getComputedStyle(box).backgroundColor);if(!m||(+m[1]+ +m[2]+ +m[3])/3>110)return;
+ for(const e of box.querySelectorAll('*')){const c=/(\d+)\D+(\d+)\D+(\d+)/.exec(getComputedStyle(e).color);if(c&&+c[2]>c[1]*1.25&&+c[2]>c[3]*1.25&&+c[2]<200)e.style.setProperty('color','#96e6a0','important')}}
+function fill(){const s=S.st,box=$('#cardbox .cin');if(!box)return;const t=document.createElement('template');t.innerHTML=s.shown?s.ah:s.qh;tidy(t.content,s.map);box.replaceChildren(t.content);greens($('#cardbox'))}
+function sides(c){const m=S.models.get(c.mid);let q='',a='';
+ if(m&&m.t.length){const t=m.t[m.cloze?0:Math.min(c.ord,m.t.length-1)]||m.t[0],x={cn:c.ord+1,names:m.flds,f:c.f,tags:c.tags||'',deck:c.deck};q=tpl(t.q,x,true,'');a=tpl(t.a,x,false,q)}
+ if(!plain(q+a).trim()&&!/<img|\[sound/.test(q+a)){q=c.f[0]||'';a=q+'<hr id="answer">'+c.f.slice(1).join('<br>')}
+ return{q,a}}
+async function nextCard(){const c=S.st.cram?S.cards.get(S.st.cram.shift()):pick(S.st.deck);S.st.c=c;S.st.shown=false;S.st.busy=false;scrollTo(0,0);if(c){const s=sides(c),m=S.models.get(c.mid);S.st.css=m?scope(m.css):'';S.st.qh=snd(s.q);S.st.ah=snd(s.a);S.st.map=await srcMap(S.st.qh+S.st.ah)}render()}
+async function startStudy(d,only){S.st={deck:d,only:!!only};S.view='study';await nextCard()}
+function answer(r){const s=S.st;if(!s||!s.c||!s.shown||s.busy)return;s.busy=true;const c=s.c;if(s.cram){if(r===1)s.cram.push(c.id);nextCard();return}const n=nxt(c,r);S.cards.set(c.id,n);if(c.st==='new')S.meta.newDone++;S.meta.reviewed++;S.meta.log=S.meta.log||{};S.meta.log[today()]=(S.meta.log[today()]||0)+1;sv(P.put('cards',n.id,n));sv(P.put('meta','meta',S.meta));nextCard()}
+const lbl=(c,r)=>{const n=nxt(c,r);return n.st==='rev'?fmt(n.ivl*864e5):fmt(n.due-Date.now())};
+function homeH(){const cs=counts(),names=[...cs.keys()].sort((a,b)=>a.localeCompare(b)),col=S.meta.col,kids=new Set(names.map(par));
+ const tops=names.filter(n=>!n.includes('::')),tot=tops.reduce((a,n)=>({t:a.t+cs.get(n).t,d:a.d+cs.get(n).d+cs.get(n).l}),{t:0,d:0});
+ const warn=P.db?'':'<p class="warn">Storage is unavailable in this browser, so your decks will be lost when you close the page.</p>';
+ const acts=`<div class="acts4"><label for="f" class="btn tile pri" aria-label="Import Anki file">${ic('import')}<span>Import</span></label><button class="btn tile" data-act="nd" aria-label="New deck">${ic('folder')}<span>New deck</span></button><button class="btn tile" data-act="add" aria-label="Add card">${ic('plus')}<span>Add card</span></button><button class="btn tile" data-act="brall" aria-label="Browse cards">${ic('search')}<span>Browse</span></button></div>`;
+ const head=`<h2 class="pt" style="text-transform:none;letter-spacing:-.4px;color:var(--tx);font-size:28px;margin:var(--s2) 0 2px">Decks</h2><p class="psub">${tops.length} deck${tops.length==1?'':'s'} · ${tot.t} card${tot.t==1?'':'s'} · ${tot.d} due</p>`;
+ if(!names.length)return warn+head+acts+`<div class="empty">${ic('folder',36)}<h2>No decks yet</h2><p>Import an Anki .apkg file (Anki: File → Export), or create a deck to start. Everything is stored on this device.</p></div>`;
+ const rows=names.filter(n=>!col.some(c=>n.startsWith(c+'::'))).map(n=>{const o=cs.get(n),d=n.split('::').length-1,leaf=n.split('::').pop(),k=kids.has(n),cl=col.includes(n);
+  return`<div class="row${d?' sub':''}${k?' par':''}" data-act="study" data-d="${esc(n)}"><span style="width:${d*14}px;flex:none"></span>${k?`<button class="tg" data-act="tg" data-d="${esc(n)}" aria-label="${cl?'Expand':'Collapse'} ${esc(leaf)}" aria-expanded="${!cl}">${ic(cl?'right':'down',18)}</button>`:'<span class="tg"></span>'}<span class="nm"><span class="t">${esc(leaf)}</span><span class="s">${o.t} card${o.t==1?'':'s'}</span></span>${[o.n,o.l,o.d].map((v,i)=>`<span class="c ${'nld'[i]}${v?'':' z'}">${v}</span>`).join('')}<button class="mo" data-act="menu" data-d="${esc(n)}" aria-label="Options for ${esc(leaf)}">${ic('more')}</button></div>`}).join('');
+ return warn+head+acts+`<button class="btn wide" data-act="flagged" style="margin:-8px 0 var(--s4)">${ic('flag',18)}<span>Flagged cards · ${[...S.cards.values()].filter(c=>c.flag).length}</span></button>`+'<div class="hd"><span class="tg"></span><span class="nm">Deck</span><span class="c">New</span><span class="c">Learn</span><span class="c">Due</span><span class="mo"></span></div><div class="list">'+rows+'</div>'}
+function browseH(){const b=S.br,base=brBase(),l=b.fl.size?base.filter(c=>b.fl.has(c.flag||0)):base,cn={};base.forEach(c=>{const k=c.flag||0;cn[k]=(cn[k]||0)+1});
+ const chips=[{id:0,n:'No flag'},...S.meta.flags].map(f=>`<button class="btn fc" data-act="fchip" data-d="${f.id}" aria-pressed="${b.fl.has(f.id)}"><span class="fd" style="background:${f.c||'var(--bd)'}"></span>${esc(f.n)} · ${cn[f.id]||0}</button>`).join('');
+ const opts=['',...allDecks()].map(d=>`<option value="${esc(d)}"${d===b.d?' selected':''}>${d?esc(d):'All decks'}</option>`).join('');
+ const rows=l.slice(0,100).map(c=>{const f=c.flag&&fl(c.flag);return`<label class="row"><input type="checkbox" data-id="${esc(c.id)}" ${b.sel.has(c.id)?'checked':''}><span class="nm"><span class="t">${esc(plain(c.f[0]||'').slice(0,80))||'(empty)'}</span><span class="s">${esc(c.deck)}${c.tags?' · '+esc(c.tags):''}</span></span>${f?`<span class="fi" style="color:${f.c}" title="${esc(f.n)}">${ic('flag',16)}</span>`:''}<button class="mo" data-act="edit" data-d="${esc(c.id)}" aria-label="Edit card">${ic('pen',18)}</button></label>`}).join('');
+ return`<div class="top"><button class="btn ib" data-act="home" aria-label="Back to decks">${ic('back')}</button><span class="ttl">${esc(b.title||'Browse cards')}</span><span></span></div><div class="search">${ic('search')}<input id="bq" type="search" placeholder="Search · tag:name · is:hard" value="${esc(b.q)}"></div><select id="bd" style="margin-top:var(--s2)" aria-label="Deck filter">${opts}</select><div class="chips">${chips}</div><p class="mu">${l.length} card${l.length==1?'':'s'}${l.length>100?' (first 100 shown)':''} · <span id="bc">${b.sel.size} selected</span></p><div class="bar"><button class="btn" data-act="bsa">Select shown</button><button class="btn pri" data-act="bstudy">Study…</button><button class="btn" data-act="bact">Actions…</button></div>`+(l.length?'<div class="list">'+rows+'</div>':`<div class="empty">${ic('search',32)}<h2>No cards found</h2><p>Try different filters.</p></div>`)}
+function settingsH(){const m=S.meta,t=today(),L=m.log||{},tot=Object.values(L).reduce((a,b)=>a+b,0),secure=location.protocol==='https:'||location.hostname==='localhost',inst=navigator.standalone||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches),dis=m.lock?'disabled':'';
+ const sec=(h,b)=>`<h2>${h}</h2><div class="list">${b}</div>`,row=(l,r)=>`<div class="set"><span>${l}</span>${r}</div>`,st=(v,ok)=>`<b style="color:var(--${ok?'d':'l'})">${v}</b>`;
+ return`<div class="top"><button class="btn ib" data-act="home" aria-label="Back to decks">${ic('back')}</button><span class="ttl">Settings</span><span></span></div>`
+ +sec('Study',row('Streak',`<b>${streak(L,t)} day${streak(L,t)==1?'':'s'}</b>`)+row('Reviewed today',`<b>${L[t]||0}</b>`)+row('All-time reviews',`<b>${tot}</b>`)+row('New cards per day',`<input id="npd" class="num" type="number" inputmode="numeric" min="0" max="9999" value="${m.newPerDay}">`))
+ +sec('Text',`<button class="set" data-act="lock" role="switch" aria-checked="${!!m.lock}"><span>Lock Font Size<small>${m.lock?'ON · text fixed at '+m.fs+'px, zoom gestures blocked':'OFF · text size can be changed'}</small></span><span class="sw"></span></button>`+row('Card text size',`<span class="step"><button class="btn ib" data-act="fs-" ${dis} aria-label="Smaller text">A−</button><b>${m.fs}px</b><button class="btn ib" data-act="fs+" ${dis} aria-label="Larger text">A+</button></span>`))
+ +`<p class="note">The lock disables double-tap zoom and blocks pinch gestures where Safari allows it. Scrolling and taps still work. iOS can still override it: Safari’s “aA” zoom, Accessibility Zoom and Display Zoom are system features a web app cannot turn off.</p>`
+ +flagsSec()+sec('Appearance',`<div class="set"><div class="seg">${['auto','light','dark'].map(x=>`<button class="btn ${m.theme===x?'pri':''}" data-act="th" data-d="${x}" aria-pressed="${m.theme===x}">${x}</button>`).join('')}</div></div>`)
+ +sec('Backup',`<button class="set" data-act="exp"><span>Export backup<small>Cards, progress and media as .json</small></span>${ic('right',18)}</button><label class="set" for="rf"><span>Restore backup<small>Adds missing cards; never overwrites</small></span>${ic('right',18)}<input id="rf" type="file" class="vh" tabindex="-1"></label>`)
+ +sec('Install on iPhone',row('Offline cache',S.sw?st('Active',1):st('Not active',0))+row('Storage',P.db?st('IndexedDB',1):st('Unavailable',0))+row('Running as',`<b>${inst?'Installed app':'Browser tab'}</b>`)+`<div class="set"><ol class="mu" style="margin:0"><li>Open the app’s HTTPS address in Safari.</li><li>Tap Share, then Add to Home Screen.</li><li>Open Flashly from the Home Screen.</li></ol></div>`)
+ +(secure?'':'<p class="warn" style="margin-top:var(--s3)">This page is not on HTTPS, so iOS will not enable offline mode. Host the files at a public HTTPS address.</p>')+'<p class="note">Offline needs the hosted package (manifest, service worker, icons). Data stays in this browser on this device and does not sync, so use Export backup to move it.</p>'}
+function studyH(){const s=S.st,o=s.set?cnt(s.set):s.cram?{n:0,l:0,d:0}:(counts().get(s.deck)||{n:0,l:0,d:0}),m=S.meta;
+ const top=`<div class="sbar"><button class="btn ib" data-act="home" aria-label="Back to decks">${ic('back')}</button><div class="st"><b>${esc(s.title||s.deck.split('::').pop())}</b><div class="cnts">${s.cram?`<span>${s.cram.length+(s.c?1:0)} left · schedule unchanged</span>`:`<span class="n">${o.n} <i>new</i></span><span class="l">${o.l} <i>learn</i></span><span class="d">${o.d} <i>due</i></span>`}</div></div><button class="btn chip" data-act="lock" data-on="${m.lock?1:0}" aria-pressed="${!!m.lock}">${ic(m.lock?'lock':'unlock',16)}<span>Font lock ${m.lock?'ON':'OFF'}</span></button></div>`;
+ if(!s.c)return`<div class="sv">${top}<div class="done">${ic('check',36)}<h2>All done</h2><p>No more cards due in this deck right now.</p><button class="btn pri" data-act="home">Back to decks</button></div></div>`;
+ const act=!s.shown?'<button class="btn pri wide big" data-act="show">Show answer</button>':'<div class="rates">'+[1,2,3,4].map(r=>`<button class="btn rate r${r}" data-act="rate" data-r="${r}"><small>${s.cram?'':lbl(s.c,r)}</small><span>${['Again','Hard','Good','Easy'][r-1]}</span></button>`).join('')+'</div>';
+ return`<div class="sv">${top}<div class="cw"><button class="btn ib fb${s.c.flag?' on':''}" data-act="flagpick" aria-label="Set flag" style="color:${(fl(s.c.flag)||{}).c||'#69707a'}">${ic('flag',18)}</button><style>${s.css}</style><div id="cardbox" class="card"><div class="cin"></div></div></div><div class="dock">${act}</div></div>`}
+const fl=id=>S.meta.flags.find(f=>f.id===id);
+const unf=h=>h.replace(/<br\s*\/?>/gi,'\n').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&amp;/g,'&');
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function cnt(set){const o={n:0,l:0,d:0},td=today(),la=Date.now()+12e5;for(const id of set){const c=S.cards.get(id);if(!c||c.susp)continue;if(c.st==='new')o.n++;else if(c.st==='learn'){if(c.due<=la)o.l++}else if(c.dueDay<=td)o.d++}return o}
+const brBase=()=>{const b=S.br;return[...S.cards.values()].filter(c=>(!b.d||inDeck(c,b.d))&&match(c,b.q))};
+const brAll=()=>{const f=S.br.fl;return brBase().filter(c=>!f.size||f.has(c.flag||0))};
+function editH(){const c=S.ed.id&&S.cards.get(S.ed.id),m=c?S.models.get(c.mid):S.models.get('basic'),names=c?c.f.map((_,i)=>(m&&m.flds[i])||'Field '+(i+1)):['Front','Back'],ds=[...new Set([...S.cards.values()].map(x=>x.deck))],raw=c&&!c.man;
+ return`<div class="top"><button class="btn ib" data-act="${S.ed.back||'home'}" aria-label="Back">${ic('back')}</button><span class="ttl">${c?'Edit card':'Add card'}</span><span></span></div><div class="form panel">${names.map((n,i)=>`<label>${esc(n)}<textarea id="ef${i}" rows="${i?4:3}">${esc(c?(raw?c.f[i]:unf(c.f[i])):'')}</textarea></label>`).join('')}<label>Deck<input id="ad" list="dl" value="${esc(c?c.deck:S.lastDeck||ds[0]||'Default')}"><datalist id="dl">${ds.map(d=>`<option value="${esc(d)}">`).join('')}</datalist></label><label>Tags<input id="at" value="${esc(c?c.tags||'':'')}" placeholder="space separated"></label><label>Flag<select id="afl"><option value="0">No flag</option>${S.meta.flags.map(f=>`<option value="${f.id}"${c&&c.flag===f.id?' selected':''}>${esc(f.n)}</option>`).join('')}</select></label>${raw?'<p class="mu">Imported fields are HTML. Plain text works too.</p>':''}<div class="acts"><button class="btn" data-act="pv">Preview</button><button class="btn pri" data-act="save">Save</button></div><p id="msg" class="mu"></p></div>`}
+function render(){document.body.dataset.view=S.view;if(render.v!==S.view){scrollTo(0,0);render.v=S.view}$('#app').innerHTML={home:homeH,add:editH,edit:editH,study:studyH,browse:browseH,settings:settingsH}[S.view]();if(S.view==='study'&&S.st&&S.st.c)fill()}
+function formCard(){const c=S.ed.id&&S.cards.get(S.ed.id),man=!c||c.man,n=c?c.f.length:2,f=[];for(let i=0;i<n;i++){const v=$('#ef'+i).value;f.push(man?esc(v).replace(/\n/g,'<br>'):v)}return{c,f,deck:norm($('#ad').value)||'Default',tags:$('#at').value.trim().split(/\s+/).filter(Boolean).join(' '),flag:+$('#afl').value||0}}
+function saveCard(){const x=formCard(),e=h=>!h.replace(/<br>/g,'').trim();if(e(x.f[0])||(!x.c&&e(x.f[1]))){$('#msg').textContent='The front and back can’t be empty.';return}
+ let c=x.c;if(!c){chk();c={id:'m'+Date.now()+Math.random().toString(36).slice(2,6)+'|0',mid:'basic',ord:0,man:1,st:'new',seq:++S.meta.seq,ease:2.5,reps:0,lapses:0,ivl:0};S.cards.set(c.id,c)}
+ c.f=x.f;c.deck=x.deck;c.tags=x.tags;if(x.flag)c.flag=x.flag;else delete c.flag;S.lastDeck=x.deck;sv(P.put('cards',c.id,c));sv(P.put('meta','meta',S.meta));
+ if(x.c){S.view=S.ed.back==='brw'?'browse':'home';render();note('Card saved. Review history is unchanged.')}else{S.ed={id:null};render();$('#msg').textContent='Saved. Add another card.'}}
+async function preview(){const x=formCard(),b=x.c||{id:'p',mid:'basic',ord:0},t={...b,f:x.f,deck:x.deck,tags:x.tags},s=sides(t),m=S.models.get(t.mid),h=snd(s.a),mp=await srcMap(h),o=$('#ov');o.hidden=false;o.onclick=e=>{if(e.target===o)o.hidden=true};
+ o.innerHTML=`<div class="dlg"><style>${m?scope(m.css):''}</style><div id="cardbox" class="card" style="min-height:120px"><div class="cin"></div></div><button class="btn wide" id="n" style="margin-top:12px">Close</button></div>`;
+ const tp=document.createElement('template');tp.innerHTML=h;tidy(tp.content,mp);$('#cardbox .cin').replaceChildren(tp.content);greens($('#cardbox'));$('#n').onclick=()=>{o.hidden=true}}
+function menuSheet(title,items){const o=$('#ov');o.hidden=false;o.onclick=e=>{if(e.target===o)o.hidden=true};o.innerHTML=`<div class="dlg"><h3>${esc(title)}</h3><div class="menu">${items.map(([a,i,t,sb])=>`<button class="item" data-act="${a}">${ic(i)}<span>${t}${sb?`<small>${sb}</small>`:''}</span></button>`).join('')}</div><button class="btn wide" id="n" style="margin-top:12px">Cancel</button></div>`;$('#n').onclick=()=>{o.hidden=true}}
+function flagSheet(ids){S.fids=ids;const o=$('#ov');o.hidden=false;o.onclick=e=>{if(e.target===o)o.hidden=true};o.innerHTML=`<div class="dlg"><h3>Flag ${ids.length>1?ids.length+' cards':'card'}</h3><div class="menu">${[{id:0,n:'No flag'},...S.meta.flags].map(f=>`<button class="item" data-act="setflag" data-d="${f.id}"><span class="fd" style="background:${f.c||'transparent'};border:${f.c?0:'1px solid var(--mu)'}"></span><span>${esc(f.n)}</span></button>`).join('')}</div><button class="btn wide" id="n" style="margin-top:12px">Cancel</button></div>`;$('#n').onclick=()=>{o.hidden=true}}
+async function applyFlag(ids,f){const ch=[];for(const id of ids){const c=S.cards.get(id);if(c){if(f)c.flag=f;else delete c.flag;ch.push([id,c])}}await sv(P.bulk('cards',ch));render()}
+function startSet(cram){const l=brAll();if(!l.length)return note('No cards match the current filters.');S.st=cram?{cram:shuf(l.map(c=>c.id)),title:'Cram'}:{set:new Set(l.map(c=>c.id)),title:S.br.title||'Custom study'};S.view='study';nextCard()}
+async function bulkTag(add){const r=await dlg(add?'Add a tag to the selected cards':'Remove a tag from the selected cards',{input:'',ok:add?'Add':'Remove'}),t=r&&r.text.trim().replace(/\s+/g,'_');if(!t)return;const ch=[];for(const id of S.br.sel){const c=S.cards.get(id);if(!c)continue;const a=(c.tags||'').split(/\s+/).filter(Boolean),h=a.includes(t);if(add&&!h)a.push(t);else if(!add&&h)a.splice(a.indexOf(t),1);else continue;c.tags=a.join(' ');ch.push([id,c])}await sv(P.bulk('cards',ch));render();note((add?'Tagged ':'Updated ')+ch.length+' cards.')}
+async function addFlag(){const r=await dlg('Name for the new flag',{input:'',ok:'Create'});if(!r||!r.text.trim())return;const id=Math.max(5,...S.meta.flags.map(f=>f.id))+1,pal=['#2dd4bf','#f472b6','#facc15','#94a3b8'];S.meta.flags.push({id,n:r.text.trim().slice(0,40),c:pal[id%pal.length]});await saveMeta();render()}
+async function delFlag(id){const f=fl(id),n=[...S.cards.values()].filter(c=>c.flag===id).length;if(!f||!await dlg(`Delete the flag “${f.n}”? ${n} card${n==1?'':'s'} will become unflagged. Card content and history are kept.`,{ok:'Delete',danger:1}))return;const ch=[];for(const c of S.cards.values())if(c.flag===id){delete c.flag;ch.push([c.id,c])}S.meta.flags=S.meta.flags.filter(x=>x.id!==id);await sv(P.bulk('cards',ch));await saveMeta();render()}
+const flagsSec=()=>`<h2>Flags</h2><div class="list">${S.meta.flags.map(f=>`<div class="set"><span class="fd" style="background:${f.c}"></span><input class="fn" data-fid="${f.id}" value="${esc(f.n)}" maxlength="40" aria-label="Flag name">${f.id>5?`<button class="btn ib dng" data-act="fdel" data-d="${f.id}" aria-label="Delete flag">${ic('trash',18)}</button>`:''}</div>`).join('')}<button class="set" data-act="fadd"><span>Add custom flag</span>${ic('plus',18)}</button></div>`;
+function ask(msg){return new Promise(res=>{const o=$('#ov');o.hidden=false;o.innerHTML=`<div class="dlg"><p>${esc(msg)}</p><div class="ans" style="grid-template-columns:1fr 1fr"><button class="btn" id="n">Cancel</button><button class="btn r1" id="y">Delete</button></div></div>`;$('#n').onclick=()=>{o.hidden=true;res(false)};$('#y').onclick=()=>{o.hidden=true;res(true)}})}
+//#core2
+const par=p=>p.split('::').slice(0,-1).join('::');
+const norm=n=>n.replace(/\s*::\s*/g,'::').replace(/^:+|:+$/g,'').trim();
+const renPath=(p,o,n)=>p===o?n:p.startsWith(o+'::')?n+p.slice(o.length):p;
+function streak(log,t){let s=0,d=log[t]?t:t-1;while(log[d]){s++;d--}return s}
+function match(c,q){const t=[];const txt=q.toLowerCase().replace(/(tag|deck):(\S+)/g,(m,k,v)=>{t.push([k,v]);return''}).replace(/is:hard/g,()=>{t.push(['h']);return''}).trim();
+ for(const[k,v]of t){if(k==='tag'&&!(' '+(c.tags||'').toLowerCase()+' ').includes(' '+v+' '))return false;if(k==='deck'&&!c.deck.toLowerCase().includes(v))return false;if(k==='h'&&(c.lapses||0)<2)return false}
+ return!txt||plain(c.f.join(' ')+' '+(c.tags||'')).toLowerCase().includes(txt)}
+const ST=['new','learn','rev'],fin=x=>typeof x==='number'&&isFinite(x);
+function sane(c){if(!c||typeof c!=='object'||typeof c.id!=='string'||!c.id||c.id.length>400||typeof c.deck!=='string'||!norm(c.deck)||c.deck.length>500||!Array.isArray(c.f)||c.f.length>100||!c.f.every(x=>typeof x==='string'&&x.length<2e6)||!ST.includes(c.st))return null;
+ const o={id:c.id,deck:norm(c.deck),mid:String(c.mid||'basic').slice(0,100),ord:fin(c.ord)&&c.ord>=0?Math.floor(c.ord):0,f:c.f.slice(),tags:typeof c.tags==='string'?c.tags.slice(0,1000):'',st:c.st,seq:fin(c.seq)?c.seq:0,ease:fin(c.ease)?Math.min(5,Math.max(1.3,c.ease)):2.5,reps:fin(c.reps)&&c.reps>=0?Math.floor(c.reps):0,lapses:fin(c.lapses)&&c.lapses>=0?Math.floor(c.lapses):0,ivl:fin(c.ivl)&&c.ivl>=0?Math.floor(c.ivl):0};
+ if(fin(c.due))o.due=c.due;if(fin(c.dueDay))o.dueDay=Math.floor(c.dueDay);if(fin(c.step))o.step=c.step;if(c.rl)o.rl=1;if(c.susp)o.susp=1;if(fin(c.flag)&&c.flag>0)o.flag=Math.floor(c.flag);if(fin(c.ankiFlag))o.ankiFlag=c.ankiFlag;if(c.man)o.man=1;
+ if(o.st==='rev'&&!fin(o.dueDay))o.dueDay=0;if(o.st==='learn'&&!fin(o.due))o.due=0;return o}
+const saneM=m=>m&&typeof m.name==='string'&&typeof m.css==='string'&&Array.isArray(m.flds)&&m.flds.every(x=>typeof x==='string')&&Array.isArray(m.t)&&m.t.every(t=>t&&typeof t.q==='string'&&typeof t.a==='string')?{name:m.name.slice(0,200),css:m.css.slice(0,2e5),flds:m.flds.slice(),t:m.t.map(t=>({q:t.q,a:t.a})),cloze:!!m.cloze}:null;
+async function saveMeta(){await sv(P.put('meta','meta',S.meta))}
+async function renDeck(o,n){n=norm(n);if(!n)return'Name cannot be empty.';if(n===o)return'';if(n.startsWith(o+'::'))return'A deck cannot be moved inside itself.';
+ const ch=[];for(const c of S.cards.values()){const d=renPath(c.deck,o,n);if(d!==c.deck){c.deck=d;ch.push([c.id,c])}}
+ S.meta.decks=[...new Set((S.meta.decks||[]).map(d=>renPath(d,o,n)))];S.meta.col=(S.meta.col||[]).map(d=>renPath(d,o,n));
+ await sv(P.bulk('cards',ch));await saveMeta();return''}
+async function addDeck(p){p=norm(p);if(!p)return;if(!S.meta.decks.includes(p))S.meta.decks.push(p);S.meta.col=S.meta.col.filter(c=>!p.startsWith(c+'::'));await saveMeta()}
+//#endcore2
+const note=m=>{const o=$('#ov');o.hidden=false;o.onclick=null;o.innerHTML=`<div class="dlg"><p class="dm">${esc(m)}</p><button class="btn pri wide" id="ok">OK</button></div>`;$('#ok').onclick=()=>{o.hidden=true}};
+function dlg(msg,{input,sel,ok='OK',danger}={}){return new Promise(res=>{const o=$('#ov');o.hidden=false;o.onclick=null;
+ o.innerHTML=`<div class="dlg"><p class="dm">${esc(msg)}</p>${input!=null?`<input id="mi" type="text" value="${esc(input)}" autocomplete="off">`:''}${sel?`<select id="ms">${sel.map(([v,t])=>`<option value="${esc(v)}">${esc(t)}</option>`).join('')}</select>`:''}<div class="acts"><button class="btn" id="n">Cancel</button><button class="btn ${danger?'dng f':'pri'}" id="y">${ok}</button></div></div>`;
+ $('#n').onclick=()=>{o.hidden=true;res(null)};$('#y').onclick=()=>{o.hidden=true;res({text:input!=null?$('#mi').value:'',sel:sel?$('#ms').value:''})}})}
+const allDecks=()=>[...counts().keys()].sort((a,b)=>a.localeCompare(b));
+async function delDeck(d){const cs=[...S.cards.values()].filter(c=>inDeck(c,d)),subs=allDecks().filter(x=>x.startsWith(d+'::')).length;
+ const r=await dlg(`Delete “${d}”${subs?` and its ${subs} subdeck${subs>1?'s':''}`:''} with ${cs.length} card${cs.length==1?'':'s'}? This cannot be undone.`,{ok:'Delete',danger:1});if(!r)return;
+ cs.forEach(c=>S.cards.delete(c.id));S.meta.decks=S.meta.decks.filter(x=>x!==d&&!x.startsWith(d+'::'));await sv(P.del('cards',cs.map(c=>c.id)));await saveMeta();render()}
+function sheet(d){const kids=allDecks().some(x=>x.startsWith(d+'::')),o=$('#ov');o.hidden=false;o.onclick=e=>{if(e.target===o)o.hidden=true};
+ const it=[['study','play',kids?'Study deck and subdecks':'Study deck'],...(kids?[['only','play','Study only this deck’s cards']]:[]),['sub','folder','New subdeck'],['ren','pen','Rename'],['mv','move','Move deck'],['br','search','Browse and move cards'],['del','trash','Delete deck…']];
+ o.innerHTML=`<div class="dlg"><h3>${esc(d.split('::').pop())}</h3><p class="mu">${esc(d)}</p><div class="menu">${it.map(([a,i,t])=>`<button class="item${a==='del'?' dng':''}" data-act="m-${a}" data-d="${esc(d)}">${ic(i)}<span>${t}</span></button>`).join('')}</div><button class="btn wide" id="n" style="margin-top:12px">Close</button></div>`;$('#n').onclick=()=>{o.hidden=true}}
+async function menu(a,d){const leaf=d.split('::').pop();
+ if(a==='study')return startStudy(d);if(a==='only')return startStudy(d,true);if(a==='del')return delDeck(d);
+ if(a==='br'){S.br={d,q:'',fl:new Set(),sel:new Set()};S.view='browse';return render()}
+ if(a==='sub'){const r=await dlg('New subdeck inside “'+d+'”',{input:'',ok:'Create'});if(r&&norm(r.text)){await addDeck(d+'::'+norm(r.text));render()}return}
+ if(a==='ren'){const r=await dlg('Rename “'+d+'”',{input:leaf,ok:'Rename'});if(!r)return;const e=await renDeck(d,(par(d)?par(d)+'::':'')+r.text);if(e)note(e);render()}
+ if(a==='mv'){const opts=[['','(Top level)'],...allDecks().filter(x=>x!==d&&!x.startsWith(d+'::')).map(x=>[x,x])];const r=await dlg('Move “'+d+'” into:',{sel:opts,ok:'Move'});if(!r)return;const e=await renDeck(d,(r.sel?r.sel+'::':'')+leaf);if(e)note(e);render()}}
+const bc=()=>{const e=$('#bc');if(e)e.textContent=S.br.sel.size+' selected'};
+async function bmove(){const b=S.br;if(!b.sel.size)return note('Select some cards first.');const r=await dlg(`Move ${b.sel.size} card(s) to:`,{sel:allDecks().map(x=>[x,x]),ok:'Move'});if(!r||!r.sel)return;const ch=[];for(const id of b.sel){const c=S.cards.get(id);if(c){c.deck=r.sel;ch.push([id,c])}}b.sel.clear();await sv(P.bulk('cards',ch));render();note('Moved '+ch.length+' cards. Their review history is unchanged.')}
+async function bdelete(){const b=S.br;if(!b.sel.size)return note('Select some cards first.');const r=await dlg(`Delete ${b.sel.size} card(s)? This cannot be undone.`,{ok:'Delete',danger:1});if(!r)return;const ids=[...b.sel];ids.forEach(id=>S.cards.delete(id));b.sel.clear();await sv(P.del('cards',ids));render()}
+const rd=b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(b)});
+async function exportAll(){const all=P.db?await P.getAll('media'):[...S.mem],media=[];for(const[n,b]of all)media.push([n,await rd(b)]);
+ const data={app:'flashly',v:1,cards:[...S.cards.values()],models:[...S.models].filter(([k])=>k!=='basic'),meta:S.meta,media};
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));a.download='flashly-backup-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();
+ note('Backup created with '+data.cards.length+' cards. If no file was saved, this browser blocks downloads here; use the hosted app.')}
+async function restore(f){if(f.size>1.5e9)return note('That file is larger than the 1.5 GB limit. Nothing was changed.');let d;try{d=JSON.parse(await f.text())}catch(e){return note('That file is not valid JSON. Nothing was changed.')}
+ if(!d||d.app!=='flashly'||!Array.isArray(d.cards)||d.cards.length>5e5)return note('This is not a valid Flashly backup. Nothing was changed.');
+ const good=d.cards.map(sane);if(good.some(x=>!x))return note('This backup contains invalid cards. Nothing was changed.');
+ const nw=good.filter(c=>!S.cards.has(c.id)),r=await dlg(`The backup has ${good.length} cards; ${nw.length} are missing here and will be added. Existing cards and progress stay unchanged.`,{ok:'Restore'});if(!r)return;
+ for(const c of nw)S.cards.set(c.id,c);await sv(P.bulk('cards',nw.map(c=>[c.id,c])));
+ if(Array.isArray(d.models))for(const[k,v]of d.models){const m=saneM(v);if(typeof k==='string'&&m&&!S.models.has(k)){S.models.set(k,m);await sv(P.put('models',k,m))}}
+ if(Array.isArray(d.media))for(const[n,u]of d.media){try{const k=/^data:((?:image|audio|video)\/[\w.+-]+);base64,/.exec(u);if(typeof n!=='string'||n.length>300||!k||u.length>7e7)continue;const bin=atob(u.slice(k[0].length)),bl=new Blob([Uint8Array.from(bin,c=>c.charCodeAt(0))],{type:k[1]});urls.delete(n);if(!P.db)S.mem.set(n,bl);await sv(P.put('media',n,bl))}catch(e){}}
+ const m=d.meta||{};if(Array.isArray(m.decks))S.meta.decks=[...new Set([...S.meta.decks,...m.decks.filter(x=>typeof x==='string'&&norm(x)).map(norm)])];S.meta.log=S.meta.log||{};if(m.log&&typeof m.log==='object')for(const k of Object.keys(m.log))if(/^\d{1,6}$/.test(k)&&fin(m.log[k]))S.meta.log[k]=Math.max(S.meta.log[k]||0,m.log[k]);if(fin(m.seq))S.meta.seq=Math.max(S.meta.seq,m.seq);if(Array.isArray(m.flags))for(const f of m.flags)if(f&&fin(f.id)&&f.id>0&&typeof f.n==='string'&&/^#[0-9a-f]{6}$/i.test(f.c||'')&&!fl(f.id))S.meta.flags.push({id:f.id,n:f.n.slice(0,40),c:f.c});
+ await saveMeta();render();note('Restored '+nw.length+' cards.')}
+function applyS(){const m=S.meta,h=document.documentElement,l=$('#lk');h.classList.toggle('lock',!!m.lock);h.style.setProperty('--cf',m.fs+'px');if(m.theme==='light'||m.theme==='dark')h.dataset.theme=m.theme;else h.removeAttribute('data-theme');
+ l.innerHTML=ic(m.lock?'lock':'unlock',16)+'<span>Font lock '+(m.lock?'ON':'OFF')+'</span>';l.dataset.on=m.lock?1:0;l.setAttribute('aria-pressed',!!m.lock)}
+const mime=n=>({png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',gif:'image/gif',webp:'image/webp',svg:'image/svg+xml',avif:'image/avif',mp3:'audio/mpeg',ogg:'audio/ogg',wav:'audio/wav',m4a:'audio/mp4',mp4:'video/mp4',webm:'video/webm'}[n.split('.').pop().toLowerCase()]||'application/octet-stream');
+async function importApkg(b,say){
+ const z=await zip(b),nm=['collection.anki21b','collection.anki21','collection.anki2'].find(n=>z[n]);
+ if(!nm)throw new Error('No Anki collection was found inside this file. Please choose a .apkg exported from Anki.');
+ say('Reading deck database…');let raw=await z[nm]();if(zst(raw))raw=zs(raw);
+ const q=SQL(raw),col=q.has('col')?(q.rows('col')[0]||[]):[],crt=col[1]||0,M={},D={};
+ if(q.has('notetypes')){const fl={},tp={};
+  q.rows('fields').forEach(r=>{(fl[r[0]]=fl[r[0]]||[])[r[1]]=r[2]});
+  q.rows('templates').forEach(r=>{const c=pb(r[5]);(tp[r[0]]=tp[r[0]]||[])[r[1]]={q:c[1]?dec(c[1][0]):'',a:c[2]?dec(c[2][0]):''}});
+  q.rows('notetypes').forEach(r=>{const c=pb(r[4]);M[r[0]]={name:r[1],flds:fl[r[0]]||[],t:tp[r[0]]||[],cloze:!!(c[1]&&c[1][0]===1),css:c[3]?dec(c[3][0]):''}});
+  q.rows('decks').forEach(r=>{D[r[0]]=String(r[1]).replace(/\x1f/g,'::')})}
+ else{const m=JSON.parse(col[9]||'{}'),d=JSON.parse(col[10]||'{}');
+  for(const id in m){const x=m[id];M[id]={name:x.name,flds:[...x.flds].sort((a,b)=>a.ord-b.ord).map(f=>f.name),t:[...x.tmpls].sort((a,b)=>a.ord-b.ord).map(t=>({q:t.qfmt,a:t.afmt})),cloze:x.type===1,css:x.css||''}}
+  for(const id in d)D[id]=d[id].name}
+ const nr=q.rows('notes');if(nr.length===1&&/update to the latest/i.test(String(nr[0][6])))throw new Error('This package uses a newer format without older-version support. Re-export from Anki with “Support older Anki versions” checked.');
+ const notes=new Map();for(const r of nr)notes.set(r[0],{g:r[1],mid:r[2],tags:r[5]||'',f:String(r[6]).split('\x1f')});
+ const tag=Date.now().toString(36),usedM=new Set(),out=[];let dup=0;chk();
+ say('Importing cards…');
+ for(const c of q.rows('cards').sort((a,b)=>a[8]-b[8])){const nt=notes.get(c[1]);if(!nt||!M[nt.mid])continue;
+  const dk=(D[c[15]||c[2]]||'Default').trim()||'Default',id=nt.g+'|'+c[3],old=S.cards.get(id),mk=tag+':'+nt.mid;
+  const cd={id,deck:dk,mid:mk,ord:c[3],f:nt.f,tags:nt.tags.trim(),st:'new',seq:++S.meta.seq,ease:2.5,reps:0,lapses:0,ivl:0};
+  if(c[6]===2||c[6]===3){const due=c[15]?c[14]:c[8];cd.st='rev';cd.ivl=Math.max(1,c[9]||1);cd.ease=Math.max(1.3,(c[10]||2500)/1000);cd.reps=c[11]||0;cd.lapses=c[12]||0;cd.dueDay=c[6]===3?today():dayOf((crt+due*86400)*1000)}
+  if(c[7]===-1)cd.susp=1;
+  if(old&&old.reps>0){dup++;for(const k of['st','step','due','dueDay','ivl','ease','reps','lapses','rl','susp','seq'])if(old[k]!==undefined)cd[k]=old[k];else delete cd[k]}
+  else if(old){dup++;cd.seq=old.seq}
+  const af=(c[16]||0)&7,FM={1:1,2:2,3:3,4:4,7:5};if(FM[af])cd.flag=FM[af];else if(af)cd.ankiFlag=af;if(old&&old.flag)cd.flag=old.flag;usedM.add(nt.mid);S.cards.set(id,cd);out.push([id,cd])}
+ if(!out.length)throw new Error('No cards were found in this file.');
+ for(const mid of usedM){const k=tag+':'+mid;S.models.set(k,M[mid]);await sv(P.put('models',k,M[mid]))}
+ let med=0;const mf=z['media'];
+ if(mf){let mb=await mf();if(zst(mb))mb=zs(mb);const s=dec(mb);let names={};
+  if(s.trim()[0]==='{')names=JSON.parse(s);else(pb(mb)[1]||[]).forEach((e,i)=>{const x=pb(e)[1];if(x)names[i]=dec(x[0])});
+  const ids=Object.keys(names);
+  for(let i=0;i<ids.length;i+=40){say('Importing media '+i+' / '+ids.length+'…');const batch=[];
+   for(const id of ids.slice(i,i+40)){if(!z[id])continue;let d=await z[id]();if(zst(d))d=zs(d);const bl=new Blob([d],{type:mime(names[id])});batch.push([names[id],bl]);if(!P.db)S.mem.set(names[id],bl);urls.delete(names[id]);med++}
+   await sv(P.bulk('media',batch));await new Promise(r=>setTimeout(r))}}
+ say('Saving…');for(let i=0;i<out.length;i+=2000)await sv(P.bulk('cards',out.slice(i,i+2000)));await sv(P.put('meta','meta',S.meta));
+ return{cards:out.length,dup,media:med}}
+async function doImport(f){const o=$('#ov');o.hidden=false;const say=m=>{o.innerHTML=`<div class="dlg"><p>${esc(m)}</p></div>`};
+ try{if(f.size>1.5e9)throw new Error('This file is larger than the 1.5 GB limit.');say('Reading '+f.name+'…');const r=await importApkg(new Uint8Array(await f.arrayBuffer()),say);S.view='home';render();
+  o.innerHTML=`<div class="dlg"><p class="dm">Imported ${r.cards} cards${r.dup?` (${r.dup} already existed and were updated)`:''}${r.media?` and ${r.media} media files`:''}.</p><button class="btn pri" id="ok">Done</button></div>`;$('#ok').onclick=()=>{o.hidden=true}}
+ catch(e){console.error(e);o.innerHTML=`<div class="dlg"><p><b>Import failed.</b><br>${esc(e.message||e)}</p><button class="btn pri" id="ok">Close</button></div>`;$('#ok').onclick=()=>{o.hidden=true}}}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(!t)return;const a=t.dataset.act,d=t.dataset.d,m=S.meta;if(t.closest('#ov'))$('#ov').hidden=true;
+ if(a.startsWith('m-')){$('#ov').hidden=true;return menu(a.slice(2),d)}
+ if(a==='study')startStudy(d);else if(a==='home'){S.view='home';render()}else if(a==='show'){S.st.shown=true;render()}else if(a==='rate')answer(+t.dataset.r);
+ else if(a==='add'){S.ed={id:null};S.view='edit';render()}else if(a==='save')saveCard();else if(a==='menu')sheet(d);
+ else if(a==='tg'){m.col=m.col.includes(d)?m.col.filter(x=>x!==d):[...m.col,d];saveMeta();render()}
+ else if(a==='nd')dlg('New top-level deck',{input:'',ok:'Create'}).then(async r=>{if(r&&norm(r.text)){await addDeck(r.text);render()}})
+ else if(a==='brall'){S.br={d:'',q:'',fl:new Set(),sel:new Set()};S.view='browse';render()}
+ else if(a==='set'){S.view='settings';render()}
+ else if(a==='lock'){m.lock=!m.lock;saveMeta();applyS();render()}
+ else if(a==='fs+'||a==='fs-'){if(!m.lock){m.fs=Math.min(36,Math.max(14,m.fs+(a==='fs+'?2:-2)));saveMeta();applyS();render()}}
+ else if(a==='th'){m.theme=d;saveMeta();applyS();render()}
+ else if(a==='bsa'){document.querySelectorAll('[data-id]').forEach(x=>{S.br.sel.add(x.dataset.id);x.checked=true});bc()}
+ else if(a==='bmv')bmove();else if(a==='bdel')bdelete();else if(a==='exp')exportAll()
+ else if(a==='edit'){S.ed={id:d,back:'brw'};S.view='edit';render()}else if(a==='brw'){S.view='browse';render()}else if(a==='pv')preview()
+ else if(a==='flagpick')flagSheet([S.st.c.id]);else if(a==='setflag')applyFlag(S.fids,+d)
+ else if(a==='fchip'){const f=S.br.fl,i=+d;f.has(i)?f.delete(i):f.add(i);render()}
+ else if(a==='flagged'){S.br={d:'',q:'',fl:new Set(m.flags.map(f=>f.id)),sel:new Set(),title:'Flagged cards'};S.view='browse';render()}
+ else if(a==='bstudy'){const n=brAll().length;if(!n)note('No cards match the current filters.');else menuSheet('Study '+n+' cards',[['sx-n','play','Study due cards','Normal scheduling: your ratings change due dates.'],['sx-c','play','Cram all, shuffled','Practice only: ratings do not change scheduling.']])}
+ else if(a==='sx-n'||a==='sx-c')startSet(a==='sx-c')
+ else if(a==='bact'){if(!S.br.sel.size)note('Select some cards first.');else menuSheet(S.br.sel.size+' selected',[['bfl','flag','Set flag…'],['btag','plus','Add tag…'],['buntag','trash','Remove tag…'],['bmv','move','Move to deck…'],['bdel','trash','Delete…']])}
+ else if(a==='bfl')flagSheet([...S.br.sel]);else if(a==='btag')bulkTag(1);else if(a==='buntag')bulkTag(0)
+ else if(a==='fadd')addFlag();else if(a==='fdel')delFlag(+d)});
+document.addEventListener('change',e=>{const t=e.target;
+ if(t.id==='npd'){S.meta.newPerDay=Math.max(0,parseInt(t.value)||0);saveMeta();render()}
+ else if(t.id==='bq'){S.br.q=t.value;render()}else if(t.id==='bd'){S.br.d=t.value;S.br.sel.clear();render()}else if(t.dataset.fid){const f=fl(+t.dataset.fid);if(f&&t.value.trim()){f.n=t.value.trim().slice(0,40);saveMeta()}}
+ else if(t.dataset.id){t.checked?S.br.sel.add(t.dataset.id):S.br.sel.delete(t.dataset.id);bc()}
+ else if(t.id==='rf'){const f=t.files[0];t.value='';if(f)restore(f)}});
+['gesturestart','gesturechange'].forEach(g=>document.addEventListener(g,e=>{if(S.meta.lock)e.preventDefault()},{passive:false}));
+document.addEventListener('touchmove',e=>{if(S.meta.lock&&e.touches.length>1)e.preventDefault()},{passive:false});
+$('#f').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(f)await doImport(f)});
+addEventListener('dragover',e=>e.preventDefault());addEventListener('drop',e=>{e.preventDefault();const f=e.dataTransfer&&e.dataTransfer.files[0];if(f)doImport(f)});
+addEventListener('keydown',e=>{const s=S.st;if(S.view!=='study'||!s||!s.c||/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;
+ if(!s.shown){if(e.key===' '||e.key==='Enter'){e.preventDefault();s.shown=true;render()}}else{const r={'1':1,'2':2,'3':3,'4':4,' ':3,Enter:3}[e.key];if(r){e.preventDefault();answer(r)}}});
+(async()=>{await P.init();try{for(const[k,v]of await P.getAll('cards'))S.cards.set(k,v);for(const[k,v]of await P.getAll('models'))S.models.set(k,v);const m=await P.get('meta','meta');if(m)Object.assign(S.meta,m)}catch(e){console.error(e)}
+ $('#hset').innerHTML=ic('sliders');S.meta.decks=S.meta.decks||[];S.meta.col=S.meta.col||[];S.meta.log=S.meta.log||{};applyS();try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+ if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{S.sw=1;if(S.view==='settings')render()}).catch(()=>{});
+ render()})();
+</script></body></html>
